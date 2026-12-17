@@ -167,6 +167,7 @@ CI on Python 3.11 and 3.13.
   validation (F1 0.7442 both ways). Then one run on test and test2. It refuses to run a second time.
 - `tools/demo.py`: the pictures above. The test photo was picked by a rule, the one with the median F1, not by eye.
 - `tools/ask_vlm.py`: gemma3:12b on seven validation photos, on the processor, 27 minutes in all.
+- CI on the last code change: 69 tests passed and 44 of 44 deliberate breaks caught, on Python 3.11 and 3.13.
 
 Not run: the train split (nothing is trained) and the unsplit photos. Segment Anything was not run on COYL-1, because
 the larvae are outlined from the threshold directly. No figure from the work this comes from is used here.
