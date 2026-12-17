@@ -30,7 +30,7 @@ def main() -> int:
     ap.add_argument("--data", default="data/coyl")
     ap.add_argument("--store", default="data/small")
     ap.add_argument("--model", default="gemma3:12b")
-    ap.add_argument("--offline", action="store_true", help="use only the cached answers")
+    ap.add_argument("--offline", action="store_true", help="use only the cached answers, and print without writing results/vlm.json")
     args = ap.parse_args()
     photos = sorted(_data.small(Path(args.data), "tune", Path(args.store)), key=lambda p: (len(p.boxes), p.name))
     chosen = photos[:5] + photos[-2:]
@@ -51,7 +51,8 @@ def main() -> int:
     out = {"model": args.model, "prompt": PROMPT, "photos": rows, "all": {**total.to_dict(), "f1": round(_score.f1(total), 4),
            "precision": round(total.precision, 4), "recall": round(total.recall, 4)},
            "model_calls": ask.calls, "from_cache": ask.hits}
-    (ROOT / "results" / "vlm.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    if not args.offline:            # an offline run checks the numbers and leaves the recorded timings alone
+        (ROOT / "results" / "vlm.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(out["all"])
     return 0
 

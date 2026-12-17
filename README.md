@@ -75,6 +75,29 @@ cut in pieces (F1 0.738). So the first pass saves most on sparse dishes: on test
 where larvae are fewer and more spread out, corrections were 47% of the true count and the median count error 8.2%.
 Counts on crowded dishes stay a lower bound.
 
+### A vision model on the same photos
+
+The work this comes from used a vision-language model to propose boxes. So, on the validation side only, I asked
+gemma3:12b (through Ollama, on the processor) for every larva in seven photos: the five with the fewest larvae and
+the two with the most. It was not a candidate for freezing; the protocol fixed that beforehand.
+
+| Photo | Larvae | Boxes given | F1 | Seconds |
+|---|---|---|---|---|
+| huawei_mix_56 | 4 | 13 | 0.000 | 105.1 |
+| huawei_mix_45 | 8 | 0 | 0.000 | 6.6 |
+| huawei_mix_44 | 12 | 36 | 0.000 | 221.4 |
+| huawei_mix_53 | 12 | 48 | 0.000 | 303.3 |
+| huawei_mix_30 | 20 | 26 | 0.000 | 165.6 |
+| samsung_orange_2 | 565 | 74 | 0.000 | 476.7 |
+| iphone_yellow_1 | 580 | 42 | 0.000 | 357.3 |
+
+Not one of its 239 boxes matched a larva, and only 6 touched one at all. Reading its coordinates as y-first instead
+of x-first also gave 0. On the photo with 20 larvae it returned a regular row of 26 boxes, 31 pixels apart, across
+an empty part of the photo: a pattern it made up, not things it found. This is one 12-billion-parameter model on
+14-pixel larvae, and it says nothing about larger models. It is why `dish` uses no model at all, and why `propose`
+is kept for things a box finds well, such as faces and people. The answers are in `results/vlm-cache`, so
+`python tools/ask_vlm.py --offline` gives the same counts without the model.
+
 ![A whole test photo at working size: a glass cup on a dark base with a pen cross and a white paper label; only the larvae are outlined](media/whole_photo.jpg)
 
 *The whole photo. The paper label, the pen cross, the dust and the rim of the cup are not outlined.*
@@ -136,6 +159,8 @@ CI on Python 3.11 and 3.13.
 - `tools/evaluate.py`: first a check that the command-line path on full photos matches the working-size path on
   validation (F1 0.7442 both ways). Then one run on test and test2. It refuses to run a second time.
 - `tools/demo.py`: the pictures above. The test photo was picked by a rule, the one with the median F1, not by eye.
+- `tools/ask_vlm.py`: gemma3:12b on seven validation photos, on the processor, 27 minutes in all.
+- CI: 68 tests and 43 of 43 deliberate breaks caught, on Python 3.11 and 3.13.
 
 Not run: the train split (nothing is trained) and the unsplit photos. Segment Anything was not run on COYL-1, because
 the larvae are outlined from the threshold directly. No figure from the work this comes from is used here.

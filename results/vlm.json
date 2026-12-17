@@ -1,0 +1,94 @@
+{
+ "model": "gemma3:12b",
+ "prompt": "larva (a small orange or yellow grub)",
+ "photos": [
+  {
+   "photo": "huawei_mix_56",
+   "larvae": 4,
+   "proposed": 13,
+   "accepted": 0,
+   "adjusted": 0,
+   "deleted": 13,
+   "added": 4,
+   "f1": 0.0,
+   "seconds": 105.1
+  },
+  {
+   "photo": "huawei_mix_45",
+   "larvae": 8,
+   "proposed": 0,
+   "accepted": 0,
+   "adjusted": 0,
+   "deleted": 0,
+   "added": 8,
+   "f1": 0.0,
+   "seconds": 6.6
+  },
+  {
+   "photo": "huawei_mix_44",
+   "larvae": 12,
+   "proposed": 36,
+   "accepted": 0,
+   "adjusted": 0,
+   "deleted": 36,
+   "added": 12,
+   "f1": 0.0,
+   "seconds": 221.4
+  },
+  {
+   "photo": "huawei_mix_53",
+   "larvae": 12,
+   "proposed": 48,
+   "accepted": 0,
+   "adjusted": 0,
+   "deleted": 48,
+   "added": 12,
+   "f1": 0.0,
+   "seconds": 303.3
+  },
+  {
+   "photo": "huawei_mix_30",
+   "larvae": 20,
+   "proposed": 26,
+   "accepted": 0,
+   "adjusted": 0,
+   "deleted": 26,
+   "added": 20,
+   "f1": 0.0,
+   "seconds": 165.6
+  },
+  {
+   "photo": "samsung_orange_2",
+   "larvae": 565,
+   "proposed": 74,
+   "accepted": 0,
+   "adjusted": 0,
+   "deleted": 74,
+   "added": 565,
+   "f1": 0.0,
+   "seconds": 476.7
+  },
+  {
+   "photo": "iphone_yellow_1",
+   "larvae": 580,
+   "proposed": 42,
+   "accepted": 0,
+   "adjusted": 0,
+   "deleted": 42,
+   "added": 580,
+   "f1": 0.0,
+   "seconds": 357.3
+  }
+ ],
+ "all": {
+  "accepted": 0,
+  "adjusted": 0,
+  "deleted": 239,
+  "added": 1201,
+  "f1": 0.0,
+  "precision": 0.0,
+  "recall": 0.0
+ },
+ "model_calls": 7,
+ "from_cache": 0
+}

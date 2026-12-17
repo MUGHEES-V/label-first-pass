@@ -1,0 +1,486 @@
+{
+ "model": "gemma3:12b",
+ "prompt": "larva (a small orange or yellow grub)",
+ "boxes": [
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    260.16,
+    298.24,
+    273.59999999999997,
+    314.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    396.47999999999996,
+    308.48,
+    409.92,
+    325.12
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    588.48,
+    298.24,
+    601.92,
+    314.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    742.08,
+    308.48,
+    755.52,
+    325.12
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    319.68,
+    490.24,
+    333.12,
+    506.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    646.08,
+    490.24,
+    659.5200000000001,
+    506.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    454.08,
+    490.24,
+    467.52,
+    506.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    799.68,
+    490.24,
+    813.12,
+    506.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    204.48,
+    554.24,
+    217.92000000000002,
+    570.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    588.48,
+    554.24,
+    601.92,
+    570.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    396.47999999999996,
+    554.24,
+    409.92,
+    570.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    742.08,
+    554.24,
+    755.52,
+    570.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    319.68,
+    618.24,
+    333.12,
+    634.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    646.08,
+    618.24,
+    659.5200000000001,
+    634.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    454.08,
+    618.24,
+    467.52,
+    634.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    799.68,
+    618.24,
+    813.12,
+    634.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    260.16,
+    682.24,
+    273.59999999999997,
+    698.8800000000001
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    396.47999999999996,
+    682.24,
+    409.92,
+    698.8800000000001
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    588.48,
+    682.24,
+    601.92,
+    698.8800000000001
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    742.08,
+    682.24,
+    755.52,
+    698.8800000000001
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    319.68,
+    746.24,
+    333.12,
+    762.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    646.08,
+    746.24,
+    659.5200000000001,
+    762.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    454.08,
+    746.24,
+    467.52,
+    762.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    799.68,
+    746.24,
+    813.12,
+    762.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    204.48,
+    810.24,
+    217.92000000000002,
+    826.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    588.48,
+    810.24,
+    601.92,
+    826.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    396.47999999999996,
+    810.24,
+    409.92,
+    826.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    742.08,
+    810.24,
+    755.52,
+    826.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    319.68,
+    874.24,
+    333.12,
+    890.8799999999999
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    646.08,
+    874.24,
+    659.5200000000001,
+    890.8799999999999
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    454.08,
+    874.24,
+    467.52,
+    890.8799999999999
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    799.68,
+    874.24,
+    813.12,
+    890.8799999999999
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    260.16,
+    938.24,
+    273.59999999999997,
+    954.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    396.47999999999996,
+    938.24,
+    409.92,
+    954.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    588.48,
+    938.24,
+    601.92,
+    954.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    742.08,
+    938.24,
+    755.52,
+    954.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    319.68,
+    1002.24,
+    333.12,
+    1018.8800000000001
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    646.08,
+    1002.24,
+    659.5200000000001,
+    1018.8800000000001
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    454.08,
+    1002.24,
+    467.52,
+    1018.8800000000001
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    799.68,
+    1002.24,
+    813.12,
+    1018.8800000000001
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    204.48,
+    1066.24,
+    217.92000000000002,
+    1082.8799999999999
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    588.48,
+    1066.24,
+    601.92,
+    1082.8799999999999
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    396.47999999999996,
+    1066.24,
+    409.92,
+    1082.8799999999999
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    742.08,
+    1066.24,
+    755.52,
+    1082.8799999999999
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    319.68,
+    1130.24,
+    333.12,
+    1146.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    646.08,
+    1130.24,
+    659.5200000000001,
+    1146.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    454.08,
+    1130.24,
+    467.52,
+    1146.88
+   ],
+   "score": 1.0
+  },
+  {
+   "label": "larva (a small orange or yellow grub)",
+   "box": [
+    799.68,
+    1130.24,
+    813.12,
+    1146.88
+   ],
+   "score": 1.0
+  }
+ ]
+}
