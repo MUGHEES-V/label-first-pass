@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import cv2
@@ -49,6 +50,7 @@ def dish_cmd(args) -> int:
     kinds = args.by_hue.split(",") if args.by_hue else None
     if kinds is not None and (len(kinds) != 2 or args.hue_cut is None):
         raise ValueError("--by-hue takes two names, such as orange,yellow, and needs a hue cut (frozen.json or --hue-cut)")
+    settings = replace(SETTINGS, hue_low=0.0, hue_high=180.0, min_saturation=0.0) if args.any_colour else SETTINGS
     out.mkdir(parents=True, exist_ok=True)
     for path in args.photos:
         rgb = load(path)
@@ -57,7 +59,7 @@ def dish_cmd(args) -> int:
             print(f"{path}: no dish found; use --no-dish to search the whole picture", file=sys.stderr)
             missing += 1
             continue
-        shapes = outline_dish(rgb, circle, SETTINGS, args.label)
+        shapes = outline_dish(rgb, circle, settings, args.label)
         if kinds is not None:
             shapes = name_by_hue(rgb, shapes, args.hue_cut, kinds[0], kinds[1])
         page = Page(Path(path).name, rgb.shape[1], rgb.shape[0], shapes)
@@ -130,6 +132,8 @@ def main(argv=None) -> int:
     d.add_argument("--task", default="first pass")
     d.add_argument("--no-dish", action="store_true", help="search the whole picture, no dish")
     d.add_argument("--cup", choices=("hough", "none"), default=CUP, help=f"find the dish first, or not (frozen: {CUP})")
+    d.add_argument("--any-colour", action="store_true",
+                   help="turn off the colour gate; the frozen one keeps only saturated orange to yellow things")
     d.add_argument("--by-hue", help="two label names, such as orange,yellow: each outline is named by its median hue")
     d.add_argument("--hue-cut", type=float, default=HUE_CUT, help=f"the hue between the two names, OpenCV 0 to 180 (frozen: {HUE_CUT})")
     d.set_defaults(fn=dish_cmd)

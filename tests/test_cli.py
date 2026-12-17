@@ -87,3 +87,16 @@ def test_dish_can_name_each_outline_by_its_hue(tmp_path, monkeypatch):
     named = sorted((s.box[0], s.label) for s in page.shapes)
     assert [label for _, label in named] == ["orange", "yellow"]
     assert cli.main(args[:-3] + ["orange", "--hue-cut", "21"]) == 2       # one name is not enough
+
+
+def test_the_colour_gate_can_be_turned_off(tmp_path, monkeypatch):
+    from firstpass.dish import Settings
+    monkeypatch.setattr(cli, "SETTINGS", Settings(open=0.0, min_area=0.0, hue_low=5, hue_high=40, min_saturation=100))
+    rgb = np.full((200, 200, 3), 40, np.uint8)
+    rgb[90:110, 90:110] = 230                                  # a grey thing: no colour at all
+    Image.fromarray(rgb).save(tmp_path / "grey.png")
+    for flag, want in (([], 0), (["--any-colour"], 1)):
+        out = tmp_path / f"out{len(flag)}"
+        assert cli.main(["dish", str(tmp_path / "grey.png"), "--out", str(out), "--cup", "none"] + flag) == 0
+        pages = export.from_coco(json.loads((out / "coco.json").read_text(encoding="utf-8")))
+        assert len(pages[0].shapes) == want

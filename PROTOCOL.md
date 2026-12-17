@@ -12,7 +12,8 @@ order: this file and the code first, then the tuning result, then the held-out r
   it: the outlines were about 20% larger than the tight true boxes, which a higher difference floor fixes (F1 0.34
   at a floor of 6, 0.66 at 45, still rising); cutting touching blobs apart split single larvae into pieces when the
   seeds were only 2 pixels apart, so the seed spacing became its own setting (`neck`); and the saturation baseline
-  sat at F1 0.24. The colour gate was added after that look, for the paper and the pen.
+  sat at F1 0.24. The colour gate, for the paper and the pen, was written after the sheet of eight photos and was
+  part of that first look.
 - No test or test2 photo has been opened, run or counted.
 
 ## Data
@@ -39,9 +40,9 @@ that is, drawn by hand. Corrections are adjusted + deleted + added. I report all
 precision, recall, the median count error per photo (|outlines − true count| / true count), and the share of paired
 outlines whose species is named right by hue.
 
-All of it is measured at a working size of 1280 pixels on the longer side (the photos are 12 to 16 megapixels; a
-larva is then about 14 pixels long). The command line works the same way: it shrinks the photo, outlines, and
-scales the outlines back.
+All of it is measured at a working size of 1280 pixels on the longer side (the photos are 12 to 16 megapixels, but
+see the note at the end; a larva is then about 14 pixels long). The command line works the same way: it shrinks the
+photo, outlines, and scales the outlines back.
 
 ## Choosing the settings
 
@@ -95,3 +96,11 @@ whether that path suits hundreds of small things, not a candidate for freezing.
 
 Every number goes into the README, passes and misses alike. The settings are not changed and the test photos are
 not run again.
+
+## Changed after tuning, 17 December 2026
+
+- The tie rule above now ends with "then to the first in the grid's order". Four settings tied on F1 and
+  corrections. They differ only in the threshold and in `open`, which at a floor of 60 and with no cup change no
+  pixel, so they give the same outlines. The grid order picks the one the tuning run had picked.
+- "The photos are 12 to 16 megapixels" was wrong: they are 10 to 24.5 (the 24.5 are in test2), as the width and height
+  recorded in the files show. Nothing depended on it; everything works at 1280 pixels on the longer side.

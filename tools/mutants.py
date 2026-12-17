@@ -77,6 +77,7 @@ MUTANTS = [
      "out.append(Shape(above if h < cut else below, s.points, s.score, s.source))", "the two names are swapped"),
     ("cli.py", "shapes = name_by_hue(rgb, shapes, args.hue_cut, kinds[0], kinds[1])", "pass", "outlines are not named by hue"),
     ("cli.py", "whole = args.no_dish or args.cup == \"none\"", "whole = args.no_dish", "the frozen choice of no cup is ignored"),
+    ("cli.py", "if args.any_colour else SETTINGS", "if False else SETTINGS", "the colour gate cannot be turned off"),
     ("cli.py", "return 1 if missing else 0", "return 0", "a picture with no dish looks like success"),
     ("cli.py", "ImageOps.exif_transpose(im)", "im", "a photo stored on its side stays there"),
     ("cli.py", "return 2 if e.code not in (0, None) else 0", "return 0", "a bad command line looks like success"),

@@ -42,7 +42,7 @@ least 0.5. Every table here is printed by `python tools/tables.py` from the file
   for 93.8% of paired outlines on test (2,695 of 2,872). On test2 that falls to 70.9% (1,121 of 1,582): 64% to 71% on
   the three iPhones, 94.9% on the Samsung. One fixed hue cut does not carry over to other phones and rooms. White
   balance and light are the likely reason; I have not tested that.
-- **Speed.** 0.07 seconds per photo on the processor, once the 12 to 16 megapixel JPEG is decoded. The pipeline works
+- **Speed.** 0.07 seconds per photo on the processor, once the 10 to 24.5 megapixel JPEG is decoded. The pipeline works
   on a copy 1280 pixels on the longer side and scales the outlines back.
 - **The colour gate** keeps an outline only if it is saturated and orange to yellow. It is there for the paper
   labels, the pen cross on the base of the cup and the dust seen in the validation photos. It matters most on test2:
@@ -51,8 +51,12 @@ least 0.5. Every table here is printed by `python tools/tables.py` from the file
   0.744) and on both test sets. Here the colour gate already throws out the rim, which is grey glass. On a plain dish
   without a colour cue, cutting away the rim is what keeps it out of the outlines. A test on a drawn dish with a
   bright rim checks that.
-- **For scale only:** the COYL-1 authors report a YOLO detector trained on 177 photos at precision 0.983 and recall
-  0.971 on test and test2 together. That is their number, for a trained model; this pass trains nothing.
+- **For scale only:** the COYL-1 authors report precision 0.983 and recall 0.971 on test and test2 together for the
+  YOLO detector they trained. That is their number, for a trained model; this pass trains nothing.
+
+![A whole test photo at working size: a glass cup on a dark base with a pen cross and a white paper label; only the larvae are outlined](media/whole_photo.jpg)
+
+*The whole photo. The paper label, the pen cross, the dust and the rim of the cup are not outlined.*
 
 ### The pass marks, fixed before the run
 
@@ -66,13 +70,16 @@ least 0.5. Every table here is printed by `python tools/tables.py` from the file
 
 ### The two misses
 
-Both come from larvae that touch. Two or three larvae lying against each other become one blob and one outline. The
-reviewer then has to delete or adjust that outline and draw the larvae it covers. The densest test photo
+Mostly, larvae that touch. Two or three larvae lying against each other become one blob and one outline, and the
+reviewer has to delete or adjust that outline and draw the larvae it covers. I measured this on validation, not on
+the test photos: of the 3,566 larvae left to draw there, 3,057 (86%) have their centre inside an outline the first
+pass did draw, around them and their neighbours. The other 509 (14%) have no outline at all: too pale to pass the
+floor or the colour gate. The densest test photo
 (`samsung_orange_3`, 564 larvae) left 203 to draw. Cutting blobs apart at their narrow necks was in the grid, with two
 seed spacings, and it did not help on validation. With the wider spacing it hardly ever cut (3 more deletions, F1
 0.7440 against 0.7442). With the narrower one it saved 26 drawings but made 196 more deletions, mostly single larvae
-cut in pieces (F1 0.738). So the first pass saves most on sparse dishes: on test2,
-where larvae are fewer and more spread out, corrections were 47% of the true count and the median count error 8.2%.
+cut in pieces (F1 0.738). So the first pass saves most on sparse dishes: on test2, where larvae are fewer and more
+spread out, corrections were 47% of the true count and the median count error 8.2%.
 Counts on crowded dishes stay a lower bound.
 
 ### A vision model on the same photos
@@ -94,13 +101,10 @@ the two with the most. It was not a candidate for freezing; the protocol fixed t
 Not one of its 239 boxes matched a larva, and only 6 touched one at all. Reading its coordinates as y-first instead
 of x-first also gave 0. On the photo with 20 larvae it returned a regular row of 26 boxes, 31 pixels apart, across
 an empty part of the photo: a pattern it made up, not things it found. This is one 12-billion-parameter model on
-14-pixel larvae, and it says nothing about larger models. It is why `dish` uses no model at all, and why `propose`
-is kept for things a box finds well, such as faces and people. The answers are in `results/vlm-cache`, so
-`python tools/ask_vlm.py --offline` gives the same counts without the model.
-
-![A whole test photo at working size: a glass cup on a dark base with a pen cross and a white paper label; only the larvae are outlined](media/whole_photo.jpg)
-
-*The whole photo. The paper label, the pen cross, the dust and the rim of the cup are not outlined.*
+14-pixel larvae, and it says nothing about larger models. It is consistent with how the repo is built: `dish` uses
+no model, and `propose` is meant for things a box finds well, such as faces and people. The answers are in
+`results/vlm-cache`, keyed by a hash of the pixels, so `python tools/ask_vlm.py --offline` reads them back where the
+photos decode and shrink to the same bytes, as they did here.
 
 ## Use
 
@@ -111,8 +115,10 @@ firstpass review labels/cvat.xml corrected/cvat.xml
 ```
 
 `dish` writes `coco.json` and `cvat.xml` for the whole folder, plus a `_outlined.jpg` for each photo, using the frozen
-settings in `firstpass/frozen.json`. Use `--cup hough` to find a round dish first and cut away its rim. That is the
-better choice for a plain dish with no colour cue. `review` reads the first pass and the file a reviewer saved after
+settings in `firstpass/frozen.json`. Those settings were tuned on these larvae: their colour gate keeps only
+saturated orange to yellow things. For anything else, add `--any-colour` to turn the gate off, and `--cup hough` to
+find a round dish first and cut away its rim, which keeps a bright rim out when there is no colour to tell it apart.
+The floor of 60 CIELAB units also suits bright things on a dark base; other photos may need their own tuning. `review` reads the first pass and the file a reviewer saved after
 correcting it, in either format, and prints the accepted, adjusted, deleted and drawn counts.
 
 For things that a box finds better than a threshold, `propose` asks a vision model served by Ollama, applies rules,
@@ -145,22 +151,22 @@ The whole pipeline is OpenCV and NumPy. A vision model and Segment Anything are 
 
 ## Tests
 
-`pytest` runs 68 tests on drawn pictures, with no data, network or GPU. They cover outlines and holes, the two file
+`pytest` runs 69 tests on drawn pictures, with no data, network or GPU. They cover outlines and holes, the two file
 formats both ways, the rules, the cache, the review counts on edge cases such as one true shape and two candidates, a
 drawn dish with a rim, glints and uneven light, the colour gate, the command line's exit codes and EXIF rotation.
-`python tools/mutants.py` breaks the code on purpose in 43 places, one at a time; the tests catch all 43. Both run in
+`python tools/mutants.py` breaks the code on purpose in 44 places, one at a time; the tests catch all 44. Both run in
 CI on Python 3.11 and 3.13.
 
 ## What was run, December 2026
 
 - `tools/fetch_data.py`: four COYL-1 Parquet files, pinned to one commit of the Hugging Face copy and checked by
-  SHA-256.
-- `tools/tune.py`: 576 settings on the 51 validation photos (10,384 larvae), about 15 minutes on 10 processor cores.
+  SHA-256. The files used here were downloaded before the script was written and then checked with it; all four
+  hashes match, and the pinned address answers.
+- `tools/tune.py`: 576 settings on the 51 validation photos (10,384 larvae), about 13 minutes on 10 processor cores.
 - `tools/evaluate.py`: first a check that the command-line path on full photos matches the working-size path on
   validation (F1 0.7442 both ways). Then one run on test and test2. It refuses to run a second time.
 - `tools/demo.py`: the pictures above. The test photo was picked by a rule, the one with the median F1, not by eye.
 - `tools/ask_vlm.py`: gemma3:12b on seven validation photos, on the processor, 27 minutes in all.
-- CI: 68 tests and 43 of 43 deliberate breaks caught, on Python 3.11 and 3.13.
 
 Not run: the train split (nothing is trained) and the unsplit photos. Segment Anything was not run on COYL-1, because
 the larvae are outlined from the threshold directly. No figure from the work this comes from is used here.
