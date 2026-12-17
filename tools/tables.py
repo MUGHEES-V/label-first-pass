@@ -19,9 +19,10 @@ def row(name: str, d: dict) -> str:
     r = d["review"]
     truth = r["accepted"] + r["adjusted"] + r["added"]
     corrections = r["adjusted"] + r["deleted"] + r["added"]
+    error = d["median_count_error"]
+    error = f"{error:.1%}" if error == error else "not measured"        # NaN is not equal to itself
     return (f"| {name} | {d['f1']:.3f} | {d['precision']:.3f} | {d['recall']:.3f} | {r['accepted']:,} | {r['adjusted']:,} | "
-            f"{r['deleted']:,} | {r['added']:,} | {corrections:,} of {truth:,} ({corrections / truth:.0%}) | "
-            (f"{d['median_count_error']:.1%} |" if d['median_count_error'] == d['median_count_error'] else "not measured |"))
+            f"{r['deleted']:,} | {r['added']:,} | {corrections:,} of {truth:,} ({corrections / truth:.0%}) | {error} |")
 
 
 HEAD = ("| | F1 | Precision | Recall | Accepted | Adjusted | Deleted | Drawn | Corrections | Median count error |\n"
