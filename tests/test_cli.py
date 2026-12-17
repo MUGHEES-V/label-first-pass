@@ -13,21 +13,24 @@ def test_dish_writes_both_files_and_a_picture(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "SETTINGS", Settings())
     d = dish(blobs=12)
     Image.fromarray(d.rgb).save(tmp_path / "plate.png")
-    assert cli.main(["dish", str(tmp_path / "plate.png"), "--out", str(tmp_path / "out"), "--label", "colony"]) == 0
+    assert cli.main(["dish", str(tmp_path / "plate.png"), "--out", str(tmp_path / "out"), "--label", "colony", "--cup", "hough"]) == 0
     (page,) = export.from_coco(json.loads((tmp_path / "out" / "coco.json").read_text(encoding="utf-8")))
     assert page.name == "plate.png" and len(page.shapes) == 12 and {s.label for s in page.shapes} == {"colony"}
     assert len(export.from_cvat((tmp_path / "out" / "cvat.xml").read_text(encoding="utf-8"))[0].shapes) == 12
     assert (tmp_path / "out" / "plate_outlined.jpg").exists()
 
 
-def test_no_dish_is_exit_code_1_unless_the_whole_picture_is_asked_for(tmp_path, capsys):
+def test_no_dish_is_exit_code_1_unless_the_whole_picture_is_asked_for(tmp_path, capsys, monkeypatch):
+    from firstpass.dish import Settings
+    monkeypatch.setattr(cli, "SETTINGS", Settings())
     rgb = np.full((200, 200, 3), 120, np.uint8)
     rgb[90:110, 90:110] = 240
     Image.fromarray(rgb).save(tmp_path / "flat.png")
-    assert cli.main(["dish", str(tmp_path / "flat.png"), "--out", str(tmp_path / "a")]) == 1
+    assert cli.main(["dish", str(tmp_path / "flat.png"), "--out", str(tmp_path / "a"), "--cup", "hough"]) == 1
     assert "no dish found" in capsys.readouterr().err
     assert cli.main(["dish", str(tmp_path / "flat.png"), "--out", str(tmp_path / "b"), "--no-dish"]) == 0
     assert len(export.from_coco(json.loads((tmp_path / "b" / "coco.json").read_text(encoding="utf-8")))[0].shapes) == 1
+    assert cli.main(["dish", str(tmp_path / "flat.png"), "--out", str(tmp_path / "c"), "--cup", "none"]) == 0
 
 
 def square(x, y, s=10):

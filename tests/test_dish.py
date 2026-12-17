@@ -159,3 +159,16 @@ def test_working_on_a_smaller_copy_gives_the_same_things_in_full_size_pixels():
     assert len(half) == len(full) == 20 and r.deleted == 0 and r.added == 0
     assert max(max(p) for s in half for p in s.points) < 800
     assert outline_dish(d.rgb, circle, Settings(work=1000)) == full      # no copy when the photo is already small enough
+
+
+def test_the_seed_spacing_decides_whether_touching_things_are_cut_and_pieces_keep_their_place():
+    import cv2
+    from firstpass.dish import Settings, outline_dish
+    rgb = np.full((200, 200, 3), 40, np.uint8)
+    cv2.circle(rgb, (80, 130), 15, (220, 220, 220), -1)      # two touching discs of different size, low in the picture
+    cv2.circle(rgb, (105, 130), 12, (220, 220, 220), -1)
+    together = outline_dish(rgb, None, Settings(open=0.0, min_area=0.0, split=True, neck=0.5))
+    apart = outline_dish(rgb, None, Settings(open=0.0, min_area=0.0, split=True, neck=0.05))
+    assert len(together) == 1
+    assert len(apart) == 2
+    assert all(113 <= y <= 147 and 63 <= x <= 119 for s in apart for x, y in s.points)

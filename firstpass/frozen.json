@@ -1,0 +1,24 @@
+{
+ "chosen_on": "COYL-1 validation split, 51 photos; see PROTOCOL.md and results/tune.json",
+ "settings": {
+  "shrink": 0.1,
+  "blur": 0.12,
+  "threshold": 4.0,
+  "floor": 60.0,
+  "open": 0.0,
+  "min_area": 1e-05,
+  "split": false,
+  "neck": 0.0,
+  "tolerance": 1.0,
+  "work": 1280,
+  "hue_low": 5.0,
+  "hue_high": 40.0,
+  "min_saturation": 100.0
+ },
+ "cup": "none",
+ "hue_cut": 25.5,
+ "kinds": [
+  "orange",
+  "yellow"
+ ]
+}

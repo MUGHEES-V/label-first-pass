@@ -58,8 +58,9 @@ scales the outlines back.
 | cup | Hough circle first; none, the whole photo |
 
 Fixed: shrink 0.10, blur 0.12, outline tolerance 1 pixel of the photo, working size 1280. The highest F1 is frozen
-into `firstpass/frozen.json`; a tie goes to fewer corrections. The hue cut between the species is then chosen on the
-paired outlines of that setting, from 10 to 40 in steps of 0.5, as the cut that names the most right.
+into `firstpass/frozen.json`; a tie goes to fewer corrections, then to the first in the grid's order. The hue cut
+between the species is then chosen on the paired outlines of that setting, from 10 to 40 in steps of 0.5, as the
+cut that names the most right.
 
 The baseline is Otsu's threshold on saturation over the whole photo, one outline per blob of 4 pixels or more. It has
 nothing to tune.

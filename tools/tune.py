@@ -3,7 +3,8 @@
     python tools/tune.py --data data/coyl --store data/small
 
 Every setting in GRID is run on every tuning photo at the working size (1280 pixels on the longer side). The one
-with the highest F1 over all larvae is frozen into firstpass/frozen.json; ties go to fewer corrections. The hue cut
+with the highest F1 over all larvae is frozen into firstpass/frozen.json; ties go to fewer corrections, then to
+the first in the grid's order. The hue cut
 between the two species is then chosen on the outlines that setting pairs with a true box. Nothing here reads the
 test photos. Every setting's numbers are written to results/tune.json.
 """
@@ -95,7 +96,7 @@ def main() -> int:
             results.append(r)
             if i % 48 == 0:
                 print(f"  {i} of {len(todo)} done, best F1 so far {max(x['f1'] for x in results):.3f}", flush=True)
-    results.sort(key=lambda r: (-r["f1"], r["corrections"]))
+    results.sort(key=lambda r: (-r["f1"], r["corrections"], todo.index(r["candidate"])))     # then the grid's own order
     best = results[0]
     cut, accuracy, n = hue_cut(best["candidate"], PHOTOS)
     otsu = None

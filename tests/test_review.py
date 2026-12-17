@@ -26,6 +26,9 @@ def test_one_true_shape_takes_one_partner_only():
     assert compare(first, truth, 100, 100) == Review(accepted=1, adjusted=0, deleted=1, added=0)
     maps = number(first, 100, 100), number(truth, 100, 100)
     assert len(pair(*maps)) == 1
+    halves = [Shape("c", ((10, 10), (29, 10), (29, 49), (10, 49))), Shape("c", ((30, 10), (49, 10), (49, 49), (30, 49)))]
+    whole = number([Shape("c", ((10, 10), (49, 10), (49, 49), (10, 49)))], 100, 100)
+    assert len(pair(number(halves, 100, 100), whole, 0.45)) == 1     # each half qualifies alone; only one is taken
 
 
 def test_the_best_overlap_is_paired_first():

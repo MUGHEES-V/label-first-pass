@@ -15,19 +15,26 @@ from firstpass.records import Shape                                # noqa: E402
 from firstpass.review import Review, compare_boxes, pair_boxes     # noqa: E402
 
 
-def box_array(shapes: list[Shape]) -> np.ndarray:
-    """Outline boxes in the same convention as the labels: an outline through pixel centres x0..x1 covers the
-    pixels x0 to x1 inclusive, so the box runs from x0 to x1 + 1."""
+def box_array(shapes: list[Shape], pixel: float = 1.0) -> np.ndarray:
+    """Outline boxes in the same convention as the labels. An outline runs through pixel centres, so the box it
+    covers reaches half a pixel further on every side: at the working size, x0..x1 covers x0 to x1 + 1. When the
+    outlines were scaled up to the full photo, `pixel` is the size of one working pixel in photo pixels."""
     if not shapes:
         return np.zeros((0, 4))
-    b = np.array([s.box for s in shapes], np.float64)
-    b[:, 2:] += 1.0
+    b = np.array([s.box for s in shapes], np.float64) + 0.5
+    b[:, :2] -= pixel / 2
+    b[:, 2:] += pixel / 2
     return b
 
 
+def working_pixel(rgb: np.ndarray, work: int) -> float:
+    """The size of one pixel of the working copy, in pixels of `rgb`."""
+    return max(rgb.shape[:2]) / work if work and max(rgb.shape[:2]) > work else 1.0
+
+
 def pipeline(rgb: np.ndarray, settings: Settings, cup: str | Circle | None) -> list[Shape]:
-    """`cup` is "hough" (found here), None (the whole photo) or a circle found some other way."""
-    circle = find_dish(rgb) if cup == "hough" else cup
+    """`cup` is "hough" (found here), "none" or None (the whole photo), or a circle found some other way."""
+    circle = find_dish(rgb) if cup == "hough" else None if cup in ("none", None) else cup
     return outline_dish(rgb, circle, settings, label="larva")
 
 
@@ -40,8 +47,8 @@ def saturation_otsu(rgb: np.ndarray, min_area: int = 4) -> list[Shape]:
     return outlines(mask.astype(bool), "larva", 0.0, min_area=min_area)
 
 
-def review(shapes: list[Shape], truth: np.ndarray) -> Review:
-    return compare_boxes(box_array(shapes), truth, match=0.5, accept=0.75)
+def review(shapes: list[Shape], truth: np.ndarray, pixel: float = 1.0) -> Review:
+    return compare_boxes(box_array(shapes, pixel), truth, match=0.5, accept=0.75)
 
 
 def f1(r: Review) -> float:
@@ -49,9 +56,9 @@ def f1(r: Review) -> float:
     return 2 * p * q / (p + q) if p + q else 0.0
 
 
-def naming(rgb: np.ndarray, shapes: list[Shape], truth: np.ndarray, kinds: list[str], cut: float) -> tuple[int, int]:
+def naming(rgb: np.ndarray, shapes: list[Shape], truth: np.ndarray, kinds: list[str], cut: float, pixel: float = 1.0) -> tuple[int, int]:
     """(right, paired): of the first-pass outlines paired with a true box, how many get the right kind by hue."""
-    pairs = pair_boxes(box_array(shapes), truth, 0.5)
+    pairs = pair_boxes(box_array(shapes, pixel), truth, 0.5)
     right = 0
     for i, j, _ in pairs:
         guess = "orange" if median_hue(rgb, shapes[i]) < cut else "yellow"

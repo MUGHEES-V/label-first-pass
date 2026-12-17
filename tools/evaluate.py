@@ -45,8 +45,9 @@ def full_path(folder: Path, split: str) -> tuple[dict, dict, list[dict]]:
         t = time.perf_counter()
         shapes = _score.pipeline(p.rgb, SETTINGS, CUP)
         seconds.append(time.perf_counter() - t)
-        r = _score.review(shapes, p.boxes)
-        right, paired = _score.naming(p.rgb, shapes, p.boxes, p.kinds, HUE_CUT)
+        pixel = _score.working_pixel(p.rgb, SETTINGS.work)
+        r = _score.review(shapes, p.boxes, pixel)
+        right, paired = _score.naming(p.rgb, shapes, p.boxes, p.kinds, HUE_CUT, pixel)
         per_photo.append({"photo": p.name, "device": p.device, **r.to_dict(), "named_right": right, "paired": paired,
                           "count_error": round(_score.count_error(r), 4), "seconds": round(seconds[-1], 3)})
         for key in ("all", p.device):
