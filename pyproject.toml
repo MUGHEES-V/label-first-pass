@@ -1,0 +1,33 @@
+[project]
+name = "firstpass"
+version = "0.1.0"
+description = "A first pass for image labelling: a model or plain image processing proposes outlines, rules tidy them, and the result goes to CVAT or COCO with a count of the corrections a reviewer still has to make."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Mughees Ul Haq" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "opencv-python-headless>=4.8", "pillow>=10"]
+
+[project.optional-dependencies]
+sam = ["torch>=2.1", "torchvision>=0.16", "segment-anything>=1.0"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+firstpass = "firstpass.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/MUGHEES-V/label-first-pass"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["firstpass"]
+
+[tool.setuptools.package-data]
+firstpass = ["frozen.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests", "tools"]
