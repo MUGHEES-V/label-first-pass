@@ -3,13 +3,12 @@
 A first pass for image labelling. It outlines hundreds of small things in a dish with plain image processing, names
 each one by its colour, writes COCO and CVAT files, and counts the corrections a reviewer still has to make.
 
-![A dish of larvae gets magenta and cyan outlines; a close view shows red boxes on missed ones](media/clip.gif)
+![A dish of larvae gets magenta and cyan outlines, then a close view of them](media/clip.gif)
 
 Made by [`tools/clip.py`](tools/clip.py) from the first pass on the test photo of the pictures below, the one with the
 median F1: `python tools/clip.py --data data/coyl --out media/clip.gif` (needs Pillow and ffmpeg). The whole photo
-first, then the outlines, magenta for the orange species and cyan for the yellow one; then the crop with the most
-larvae, where a red box is a true larva that the first pass missed. The pace is set for reading, not the speed of the
-tool.
+first, then the outlines, magenta for the orange species and cyan for the yellow one; then a close view of the crop
+with the most larvae. The pace is set for reading, not the speed of the tool.
 
 ![A crop of a test photo: larvae outlined in magenta and cyan by species, and red boxes where the first pass missed a larva, mostly where larvae touch](media/first_pass.jpg)
 

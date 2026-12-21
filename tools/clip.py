@@ -5,10 +5,9 @@
 It uses the one test photo of tools/demo.py, picked by the same rule (the median F1 of the test photos, from
 results/heldout.json), with the same frozen settings, and nothing else. First the whole photo at working size, then the
 first pass's outlines fading in, magenta for the orange species and cyan for the yellow one. Then a hard cut to the crop
-of media/first_pass.jpg (the square with the most larvae, chosen by demo.py's rule) with the same outlines, where the
-red boxes of the larvae that the first pass missed fade in. Every outline and box is the pipeline's own output or the
-dataset's own box. The pace is set for reading, not the speed of the tool. Needs Pillow and ffmpeg, which the package
-does not.
+of media/first_pass.jpg (the square with the most larvae, chosen by demo.py's rule) with the same outlines. The larvae
+it missed are left to the README. Every outline is the pipeline's own output. The pace is set for reading, not the
+speed of the tool. Needs Pillow and ffmpeg, which the package does not.
 """
 from __future__ import annotations
 
@@ -30,20 +29,17 @@ import _score  # noqa: E402
 from demo import COLOURS, f1_of  # noqa: E402
 from firstpass.colour import name_by_hue  # noqa: E402
 from firstpass.frozen import CUP, HUE_CUT, SETTINGS  # noqa: E402
-from firstpass.review import pair_boxes  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CREDIT = "Photo: COYL-1, Dandrifosse et al. 2026, CC BY 4.0"
 # (start, end, caption) in seconds. Scene A (the whole photo) runs until CUT, scene B (the crop) after it.
 CAPTIONS = [(0.0, 1.0, "A photo of midge larvae in a dish"),
             (1.0, 3.4, "Every larva outlined and named by colour"),
-            (3.4, 5.4, "Magenta: orange species. Cyan: yellow one"),
-            (5.4, 9.0, "Red: larvae it missed, mostly touching")]
-CUT, END = 3.4, 9.0
-OUTLINES_AT, MISSED_AT = 1.1, 5.5
+            (3.4, 6.4, "Magenta: orange species. Cyan: yellow one")]
+CUT, END = 3.4, 6.4
+OUTLINES_AT = 1.1
 FADE = 0.5
 DARK = (24, 20, 17)  # BGR
-RED = (40, 40, 230)
 
 
 def ease(x: float) -> float:
@@ -60,7 +56,7 @@ def blend(a: np.ndarray, b: np.ndarray, alpha: float) -> np.ndarray:
 
 
 def pictures(args) -> dict:
-    """The photo, its outlines and the missed boxes, as demo.py makes them. Returns the two crops' source images."""
+    """The photo and its outlines, as demo.py makes them, and the crop with the most larvae."""
     held = json.loads((ROOT / "results" / "heldout.json").read_text(encoding="utf-8"))
     rows = sorted(held["test"]["per_photo"], key=f1_of)
     pick = rows[len(rows) // 2]
@@ -72,8 +68,6 @@ def pictures(args) -> dict:
                        interpolation=cv2.INTER_AREA)
     z = 3
     big = cv2.resize(small, None, fx=z, fy=z, interpolation=cv2.INTER_CUBIC)
-    found = {j for _, j, _ in pair_boxes(_score.box_array(shapes, _score.working_pixel(photo.rgb, SETTINGS.work)),
-                                         photo.boxes, 0.5)}
     for s in shapes:
         pts = np.rint((np.array(s.points) + 0.5) * k * z - 0.5).astype(np.int32)
         cv2.polylines(big, [pts], True, COLOURS[s.label], 2, cv2.LINE_AA)
@@ -84,18 +78,12 @@ def pictures(args) -> dict:
     count = [int(((cx >= x) & (cx < x + side) & (cy >= y) & (cy < y + side)).sum()) for x, y in grid]
     x, y = grid[int(np.argmax(count))]
     crop = big[y * z:(y + side) * z, x * z:(x + side) * z].copy()
-    crop_red = crop.copy()
-    for j, b in enumerate(photo.boxes):
-        if j not in found:
-            x0, y0, x1, y1 = np.rint(b * k * z).astype(int)
-            cv2.rectangle(crop_red, (x0 - x * z, y0 - y * z), (x1 - x * z, y1 - y * z), RED, 2)
-    print(f"photo {pick['photo']}, {len(photo.boxes)} larvae, {len(shapes)} outlines, "
-          f"{len(photo.boxes) - len(found)} missed, crop at {(x, y)}")
-    return {"small": small, "shapes": shapes, "k": k, "crop": crop, "crop_red": crop_red}
+    print(f"photo {pick['photo']}, {len(photo.boxes)} larvae, {len(shapes)} outlines, crop at {(x, y)}")
+    return {"small": small, "shapes": shapes, "k": k, "crop": crop}
 
 
 def scenes_for(src: dict, width: int, area: int) -> list:
-    """Each scene as a pair of pictures of the same size, without and with the layer that fades in."""
+    """The whole photo as a pair of pictures, without and with the outlines that fade in, then the crop."""
     small = src["small"]
     ks = area / small.shape[0]
     plain = cv2.resize(small, (round(small.shape[1] * ks), area), interpolation=cv2.INTER_AREA)
@@ -104,8 +92,7 @@ def scenes_for(src: dict, width: int, area: int) -> list:
         cv2.polylines(marked, [np.rint(np.array(s.points) * src["k"] * ks).astype(np.int32)], True, COLOURS[s.label], 1,
                       cv2.LINE_AA)
     side = (area, area)
-    return [(plain, marked), (cv2.resize(src["crop"], side, interpolation=cv2.INTER_AREA),
-                              cv2.resize(src["crop_red"], side, interpolation=cv2.INTER_AREA))]
+    return [(plain, marked), cv2.resize(src["crop"], side, interpolation=cv2.INTER_AREA)]
 
 
 def frame_at(t, scenes, width, height, area, fonts):
@@ -114,8 +101,7 @@ def frame_at(t, scenes, width, height, area, fonts):
         base, top = scenes[0]
         img = blend(base, top, ramp(t, OUTLINES_AT))
     else:
-        base, top = scenes[1]
-        img = blend(base, top, ramp(t, MISSED_AT))
+        img = scenes[1]
     out = np.zeros((height, width, 3), np.uint8)
     out[:] = DARK
     left = (width - img.shape[1]) // 2
