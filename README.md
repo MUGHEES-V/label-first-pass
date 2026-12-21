@@ -3,6 +3,14 @@
 A first pass for image labelling. It outlines hundreds of small things in a dish with plain image processing, names
 each one by its colour, writes COCO and CVAT files, and counts the corrections a reviewer still has to make.
 
+![A dish of larvae gets magenta and cyan outlines; a close view shows red boxes on missed ones](media/clip.gif)
+
+Made by [`tools/clip.py`](tools/clip.py) from the first pass on the test photo of the pictures below, the one with the
+median F1: `python tools/clip.py --data data/coyl --out media/clip.gif` (needs Pillow and ffmpeg). The whole photo
+first, then the outlines, magenta for the orange species and cyan for the yellow one; then the crop with the most
+larvae, where a red box is a true larva that the first pass missed. The pace is set for reading, not the speed of the
+tool.
+
 ![A crop of a test photo: larvae outlined in magenta and cyan by species, and red boxes where the first pass missed a larva, mostly where larvae touch](media/first_pass.jpg)
 
 *A crop of the test photo with the median F1 (COYL-1 `huawei_mix_197`, 103 larvae). Magenta: named the orange
@@ -183,7 +191,9 @@ every number above was measured here.
 
 - Data: COYL-1, Dandrifosse et al. (2026), CC BY 4.0, [Zenodo record 24393006](https://zenodo.org/records/24393006),
   through the [Parquet copy on Hugging Face](https://huggingface.co/datasets/dronefreak/COYL-1-Midge-Larvae). The
-  pictures above are crops of COYL-1 test photos with my outlines drawn on them.
+  pictures above and the clip are made from a COYL-1 test photo with my outlines and the dataset's boxes drawn on it
+  (changes: scaled, cropped, recompressed as JPEG or GIF, outlines, boxes and captions added). They stay under CC BY 4.0
+  with the same credit.
 - Segment Anything: Kirillov et al., Meta AI, Apache-2.0 (optional).
 
 MIT licence.
